@@ -36,6 +36,26 @@
   <link rel="stylesheet" href="/main.css">
   {% endblock stylesheets %}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function() {
+      var path = window.location.pathname;
+      var isHome = (path === '/' || path === '/index.html' || path === '');
+      var isRealEstateHome = (path === '/real-estate/' || path === '/real-estate/index.html');
+      if (!isHome && !isRealEstateHome) return;
+
+      var targetLang = null;
+      try { targetLang = localStorage.getItem('user_lang'); } catch (_) {}
+      if (!targetLang) {
+        var navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+        targetLang = navLang.startsWith('pt') ? 'pt' : (navLang.startsWith('es') ? 'es' : 'en');
+      }
+      if (targetLang === 'pt' || targetLang === 'es') {
+        var prefix = '/' + targetLang;
+        var dest = isRealEstateHome ? prefix + '/real-estate/' : prefix + '/';
+        window.location.replace(dest + (window.location.hash || ''));
+      }
+    })();
+  </script>
 </head>
 <body class="{% block body_class %}site-shell site-shell--academic{% endblock body_class %}">
   {% block body %}{% endblock body %}

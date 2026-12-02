@@ -262,4 +262,20 @@
       }
     });
   }
+
+  /* ------------------------------------------------------------------------ */
+  /* Persist manual language selection                                        */
+  /* ------------------------------------------------------------------------ */
+  document.querySelectorAll('.shell-language-option, .mobile-lang-opt, .shell-mobile-language-option').forEach((link) => {
+    link.addEventListener('click', () => {
+      const chosen = (link.getAttribute('data-lang') || link.textContent || '').trim().toLowerCase();
+      if (chosen === 'en' || chosen === 'pt' || chosen === 'es') {
+        try {
+          localStorage.setItem('user_lang', chosen);
+        } catch (_) {
+          /* ignore storage access errors */
+        }
+      }
+    });
+  });
 })();
