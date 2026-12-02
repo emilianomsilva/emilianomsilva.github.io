@@ -1,0 +1,67 @@
+name: Deploy Zola Site and Typst CV to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Latin Modern Fonts for Typst CV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lmodern
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Compile Typst CVs (EN / PT / ES)
+        run: |
+          CV_SRC="static/cv/source/CV_EmilianoSilva.typ"
+          typst compile --input lang=en "$CV_SRC" static/cv/CV_EmilianoSilva_EN.pdf
+          typst compile --input lang=pt "$CV_SRC" static/cv/CV_EmilianoSilva_PT.pdf
+          typst compile --input lang=es "$CV_SRC" static/cv/CV_EmilianoSilva_ES.pdf
+
+      - name: Install Zola
+        run: |
+          ZOLA_URL=$(curl -fsSL https://api.github.com/repos/getzola/zola/releases/latest | python3 -c "import sys,json; data=json.load(sys.stdin); print(next(a['browser_download_url'] for a in data['assets'] if 'x86_64-unknown-linux-gnu.tar.gz' in a['name']))")
+          curl -fsSL "$ZOLA_URL" -o /tmp/zola.tar.gz
+          sudo tar -xzf /tmp/zola.tar.gz -C /usr/local/bin zola
+          zola --version
+
+      - name: Build Zola Site
+        run: zola build
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

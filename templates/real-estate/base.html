@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block fonts %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock fonts %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="/real-estate.css">
+{% endblock stylesheets %}
+
+{% block og_type %}website{% endblock og_type %}
+
+{% block body_class %}site-shell site-shell--real-estate{% endblock body_class %}
+
+{% block body %}
+{% set re_data = load_data(path="data/real_estate.toml") %}
+{% if lang == "en" %}{% set lang_prefix = "" %}{% else %}{% set lang_prefix = "/" ~ lang %}{% endif %}
+{% set re_home_url = lang_prefix ~ "/real-estate/" %}
+{% set current_sub = "" %}
+{% if page is defined and page.extra.property_id is defined %}
+  {% set current_sub = page.extra.property_id ~ "/" %}
+{% endif %}
+
+<aside class="shell-sidebar shell-sidebar--real-estate collapsed" id="sidebar">
+  <div>
+    <div class="shell-sidebar-header">
+      <button type="button" class="shell-toggle-btn" id="sidebar-toggle" title="{{ trans(key='toggle_sidebar', lang=lang) }}" aria-label="{{ trans(key='toggle_sidebar', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9-3 3 3 3"/></svg>
+      </button>
+    </div>
+    <nav class="shell-sidebar-menu" aria-label="{{ trans(key='real_estate_intro', lang=lang) }}">
+      <a class="shell-menu-item{% if current_path == re_home_url %} active{% endif %}" href="{{ re_home_url }}" title="{{ trans(key='real_estate_intro', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="shell-menu-label">{{ trans(key='real_estate_intro', lang=lang) }}</span>
+      </a>
+      {% for prop in re_data.properties %}
+      {% set prop_url = re_home_url ~ prop.id ~ "/" %}
+      <a class="shell-menu-item{% if current_path == prop_url %} active{% endif %}" href="{{ prop_url }}" title="{{ prop.title }}">
+        {% if prop.id == "buritis-v" %}
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+        {% else %}
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999a2 2 0 0 1 0 3v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        {% endif %}
+        <span class="shell-menu-label">{{ prop.title }}</span>
+      </a>
+      {% endfor %}
+      <a class="shell-menu-item" href="#contato" title="{{ trans(key='contact_heading', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="shell-menu-label">{{ trans(key='contact_heading', lang=lang) }}</span>
+      </a>
+    </nav>
+  </div>
+  <div class="shell-sidebar-footer">
+    <div class="shell-language-switcher" aria-label="{{ trans(key='language', lang=lang) }}">
+      <a class="shell-language-option{% if lang == 'en' %} active{% endif %}" href="/real-estate/{{ current_sub }}">EN</a>
+      <a class="shell-language-option{% if lang == 'pt' %} active{% endif %}" href="/pt/real-estate/{{ current_sub }}">PT</a>
+      <a class="shell-language-option{% if lang == 'es' %} active{% endif %}" href="/es/real-estate/{{ current_sub }}">ES</a>
+    </div>
+  </div>
+</aside>
+
+<main class="shell-main shell-main--real-estate">
+  <div class="shell-mobile-topbar shell-mobile-topbar--real-estate" id="mobile-topbar">
+    <nav class="shell-mobile-topbar-nav" id="mobile-topbar-nav" aria-label="Mobile navigation">
+      <a class="shell-mobile-topbar-item{% if current_path == re_home_url %} active{% endif %}" href="{{ re_home_url }}" title="{{ trans(key='real_estate_intro', lang=lang) }}" aria-label="{{ trans(key='real_estate_intro', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      {% for prop in re_data.properties %}
+      {% set prop_url = re_home_url ~ prop.id ~ "/" %}
+      <a class="shell-mobile-topbar-item{% if current_path == prop_url %} active{% endif %}" href="{{ prop_url }}" title="{{ prop.title }}" aria-label="{{ prop.title }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </a>
+      {% endfor %}
+      <a class="shell-mobile-topbar-item" href="#contato" title="{{ trans(key='contact_heading', lang=lang) }}" aria-label="{{ trans(key='contact_heading', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </a>
+      <div class="shell-mobile-language-dropdown">
+        <button class="shell-mobile-topbar-item shell-mobile-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{{ trans(key='language', lang=lang) }}">{{ lang | upper }}</button>
+        <div class="shell-mobile-language-menu" role="menu">
+          <a href="/real-estate/{{ current_sub }}" class="shell-mobile-language-option{% if lang == 'en' %} active{% endif %}" role="menuitem">EN</a>
+          <a href="/pt/real-estate/{{ current_sub }}" class="shell-mobile-language-option{% if lang == 'pt' %} active{% endif %}" role="menuitem">PT</a>
+          <a href="/es/real-estate/{{ current_sub }}" class="shell-mobile-language-option{% if lang == 'es' %} active{% endif %}" role="menuitem">ES</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="shell-scroll-container shell-scroll-container--real-estate" id="scroll-container">
+    {% block re_main %}{% endblock re_main %}
+
+    <footer class="site-footer site-footer--real-estate">
+      <p>© {{ now() | date(format="%Y") }} <a href="{{ lang_prefix }}/">{{ config.extra.author }}</a>. {{ trans(key='footer_rights', lang=lang) }}</p>
+    </footer>
+  </div>
+</main>
+
+<div id="lightboxModal" class="real-estate-lightbox" onclick="handleLightboxBackdrop(event)">
+  <button type="button" class="real-estate-lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <button type="button" class="real-estate-lightbox-nav real-estate-lightbox-prev" onclick="changeLightboxSlide(-1)" aria-label="Previous">&#10094;</button>
+  <button type="button" class="real-estate-lightbox-nav real-estate-lightbox-next" onclick="changeLightboxSlide(1)" aria-label="Next">&#10095;</button>
+  <div class="real-estate-lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div id="lightboxCaption" class="real-estate-lightbox-caption"></div>
+    <div id="lightboxCounter" class="real-estate-lightbox-counter"></div>
+  </div>
+</div>
+
+<script src="/js/shell.js" defer></script>
+<script src="/js/real-estate.js" defer></script>
+{% endblock body %}

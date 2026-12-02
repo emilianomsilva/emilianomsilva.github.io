@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% block head_meta %}
+  <title>{{ config.title }}</title>
+  <meta name="description" content="{{ config.description }}">
+  {% endblock head_meta %}
+  <meta name="author" content="{{ config.extra.author }}">
+  <meta name="robots" content="index,follow">
+
+  {% block seo_links %}
+  <link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/') }}">
+  <link rel="alternate" hreflang="en" href="{{ config.base_url }}/">
+  <link rel="alternate" hreflang="pt" href="{{ config.base_url }}/pt/">
+  <link rel="alternate" hreflang="es" href="{{ config.base_url }}/es/">
+  <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/">
+  {% endblock seo_links %}
+
+  <meta property="og:title" content="{{ config.title }}">
+  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:type" content="{% block og_type %}profile{% endblock og_type %}">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url ~ '/') }}">
+  <meta property="og:site_name" content="{{ config.extra.author }}">
+  <meta name="twitter:card" content="summary">
+
+  {% block structured_data %}{% endblock structured_data %}
+
+  {% block fonts %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  {% endblock fonts %}
+  {% block stylesheets %}
+  <link rel="stylesheet" href="/main.css">
+  {% endblock stylesheets %}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="{% block body_class %}site-shell site-shell--academic{% endblock body_class %}">
+  {% block body %}{% endblock body %}
+</body>
+</html>

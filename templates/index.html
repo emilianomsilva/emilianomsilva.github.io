@@ -1,0 +1,464 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ config.extra.author }}",
+  "url": "{{ current_url | default(value=config.base_url ~ '/') }}",
+  "jobTitle": "Researcher in Sustainable Extractive Metallurgy and Mineral Processing",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "NAP.Mineração — Research Center for Responsible Mining, University of São Paulo"
+  },
+  "sameAs": [
+    "https://orcid.org/{{ config.extra.orcid }}",
+    "{{ config.extra.linkedin }}",
+    "{{ config.extra.github }}"
+  ]
+}
+</script>
+{% endblock structured_data %}
+
+{% block body %}
+{% set profile = load_data(path="data/profile.toml") %}
+{% set impact = load_data(path="data/impact.toml") %}
+{% set research = load_data(path="data/research.toml") %}
+{% set publications = load_data(path="data/publications.toml") %}
+{% set experience = load_data(path="data/experience.toml") %}
+{% set education = load_data(path="data/education.toml") %}
+{% set skills = load_data(path="data/skills.toml") %}
+{% set locations = load_data(path="data/locations.toml") %}
+
+{% set nav_profile = trans(key="nav_profile", lang=lang) %}
+{% set nav_research = trans(key="nav_research", lang=lang) %}
+{% set nav_publications = trans(key="nav_publications", lang=lang) %}
+{% set nav_experience = trans(key="nav_experience", lang=lang) %}
+{% set nav_education_skills = trans(key="nav_education_skills", lang=lang) %}
+{% set nav_contact = trans(key="nav_contact", lang=lang) %}
+{% set back_to_top = trans(key="back_to_top", lang=lang) %}
+{% set localized_cv_path = "/cv/CV_EmilianoSilva_" ~ lang | upper ~ ".pdf" %}
+
+<!-- Mobile Top Navigation Bar -->
+<header class="mobile-topbar">
+  <div class="mobile-topbar-row">
+    <div class="mobile-brand">
+      <span class="brand-gem" aria-hidden="true">◆</span>
+      <span id="mobile-section-label">{{ nav_profile }}</span>
+    </div>
+    <div class="mobile-controls">
+      <nav class="mobile-lang-switcher" aria-label="Language">
+        <a href="/" class="mobile-lang-opt{% if lang == 'en' %} active{% endif %}">EN</a>
+        <a href="/pt/" class="mobile-lang-opt{% if lang == 'pt' %} active{% endif %}">PT</a>
+        <a href="/es/" class="mobile-lang-opt{% if lang == 'es' %} active{% endif %}">ES</a>
+      </nav>
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="{{ trans(key='open_menu', lang=lang) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-drawer" class="mobile-drawer" hidden>
+    <a href="#profile" class="mobile-nav-item active" data-section="profile" data-scroll-target="profile"><span class="nav-num">01</span>{{ nav_profile }}</a>
+    <a href="#research" class="mobile-nav-item" data-section="research" data-scroll-target="research"><span class="nav-num">02</span>{{ nav_research }}</a>
+    <a href="#publications" class="mobile-nav-item" data-section="publications" data-scroll-target="publications"><span class="nav-num">03</span>{{ nav_publications }}</a>
+    <a href="#experience" class="mobile-nav-item" data-section="experience" data-scroll-target="experience"><span class="nav-num">04</span>{{ nav_experience }}</a>
+    <a href="#education-skills" class="mobile-nav-item" data-section="education-skills" data-scroll-target="education-skills"><span class="nav-num">05</span>{{ nav_education_skills }}</a>
+    <a href="#contact" class="mobile-nav-item" data-section="contact" data-scroll-target="contact"><span class="nav-num">06</span>{{ nav_contact }}</a>
+    <div class="mobile-drawer-actions">
+      <a href="{{ localized_cv_path }}" target="_blank" rel="noopener noreferrer" class="btn-gold">{{ trans(key="download_cv", lang=lang) }}</a>
+      <a href="https://orcid.org/{{ config.extra.orcid }}" target="_blank" rel="noopener noreferrer" class="btn-silver">ORCID</a>
+      <a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn-silver">LinkedIn</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Desktop Dark Obsidian Collapsible Sidebar -->
+<aside class="shell-sidebar collapsed" id="sidebar" aria-label="Primary navigation">
+  <div class="shell-sidebar-top">
+    <div class="shell-sidebar-header">
+      <a href="#profile" class="sidebar-brand" data-scroll-target="profile" aria-label="Emiliano M. Silva">
+        <span class="brand-gem" aria-hidden="true">◆</span>
+        <span class="sidebar-brand-text">E. M. SILVA</span>
+      </a>
+      <button type="button" id="sidebar-toggle" class="shell-toggle-btn" title="{{ trans(key='toggle_sidebar', lang=lang) }}" aria-label="{{ trans(key='toggle_sidebar', lang=lang) }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9-3 3 3 3"/></svg>
+      </button>
+    </div>
+
+    <nav class="shell-sidebar-menu">
+      <a href="#profile" class="shell-menu-item active" data-section="profile" data-scroll-target="profile" title="01 · {{ nav_profile }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">01</span> {{ nav_profile }}</span>
+      </a>
+      <a href="#research" class="shell-menu-item" data-section="research" data-scroll-target="research" title="02 · {{ nav_research }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31L4.75 18.1A2 2 0 0 0 6.47 21h11.06a2 2 0 0 0 1.72-2.9L14 9.31V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">02</span> {{ nav_research }}</span>
+      </a>
+      <a href="#publications" class="shell-menu-item" data-section="publications" data-scroll-target="publications" title="03 · {{ nav_publications }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 0 0-5H20"/><path d="M6 6h10M6 10h10"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">03</span> {{ nav_publications }}</span>
+      </a>
+      <a href="#experience" class="shell-menu-item" data-section="experience" data-scroll-target="experience" title="04 · {{ nav_experience }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">04</span> {{ nav_experience }}</span>
+      </a>
+      <a href="#education-skills" class="shell-menu-item" data-section="education-skills" data-scroll-target="education-skills" title="05 · {{ nav_education_skills }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">05</span> {{ nav_education_skills }}</span>
+      </a>
+      <a href="#contact" class="shell-menu-item" data-section="contact" data-scroll-target="contact" title="06 · {{ nav_contact }}">
+        <svg class="shell-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="shell-menu-label"><span class="menu-idx">06</span> {{ nav_contact }}</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="shell-sidebar-footer">
+    <nav class="shell-language-switcher" aria-label="Language">
+      <a href="/" class="shell-language-option{% if lang == 'en' %} active{% endif %}" data-lang="en">EN</a>
+      <a href="/pt/" class="shell-language-option{% if lang == 'pt' %} active{% endif %}" data-lang="pt">PT</a>
+      <a href="/es/" class="shell-language-option{% if lang == 'es' %} active{% endif %}" data-lang="es">ES</a>
+    </nav>
+  </div>
+</aside>
+
+<!-- Main Workspace Column -->
+<div class="shell-main">
+  <header class="shell-top-dash-bar">
+    <div class="shell-breadcrumb-text">
+      <span class="breadcrumb-num" id="current-section-num">01</span>
+      <span class="breadcrumb-sep">/</span>
+      <strong id="current-section-name">{{ nav_profile | upper }}</strong>
+    </div>
+    <div class="shell-top-actions">
+      <a href="{{ localized_cv_path }}" target="_blank" rel="noopener noreferrer" class="btn-gold">{{ trans(key="download_cv", lang=lang) }}</a>
+      <a href="https://orcid.org/{{ config.extra.orcid }}" target="_blank" rel="noopener noreferrer" class="btn-silver">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.516.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.353 0 3.769-1.444 3.769-3.722 0-2.203-1.378-3.722-3.741-3.722h-2.325z"/></svg>
+        <span>ORCID</span>
+      </a>
+      <a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn-silver">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell-scroll-container" id="scroll-container">
+    <div class="content-frame">
+
+      <!-- ================================================================ -->
+      <!-- 01 · PROFILE                                                     -->
+      <!-- ================================================================ -->
+      <section class="page-section section-profile" id="profile" data-section-num="01" data-section-title="{{ nav_profile }}">
+        <div class="hero-grid">
+          <!-- Interactive 3D World Globe (left column of Hero) -->
+          <div class="hero-globe-column">
+            <div class="globe-card" aria-label="{{ trans(key='globe_aria_label', lang=lang) }}">
+              <div class="globe-stage" id="globe-stage">
+                <canvas id="globe-canvas"></canvas>
+                <div class="globe-tooltip" id="globe-tooltip" role="status" aria-live="polite" hidden></div>
+                <div class="globe-svg-fallback" id="globe-svg-fallback" hidden>
+                  <svg viewBox="0 0 240 240" aria-label="{{ trans(key='globe_aria_label', lang=lang) }}">
+                    <circle cx="120" cy="120" r="102" fill="#F7F8FA" stroke="#2D343E" stroke-width="2"/>
+                    <ellipse cx="120" cy="120" rx="52" ry="102" fill="none" stroke="#D5DAE1" stroke-width="1"/>
+                    <line x1="18" y1="120" x2="222" y2="120" stroke="#D5DAE1" stroke-width="1"/>
+                    <line x1="34" y1="72" x2="206" y2="72" stroke="#D5DAE1" stroke-width="1"/>
+                    <line x1="34" y1="168" x2="206" y2="168" stroke="#D5DAE1" stroke-width="1"/>
+                    <circle cx="72" cy="58" r="5" fill="#2D343E"><title>Vancouver, Canada</title></circle>
+                    <circle cx="96" cy="112" r="5" fill="#2D343E"><title>Colombia</title></circle>
+                    <circle cx="114" cy="114" r="5" fill="#2D343E"><title>Suriname</title></circle>
+                    <circle cx="128" cy="134" r="5" fill="#2D343E"><title>Pernambuco, Brazil</title></circle>
+                    <circle cx="112" cy="144" r="5" fill="#2D343E"><title>Mato Grosso, Brazil</title></circle>
+                    <circle cx="122" cy="158" r="5" fill="#2D343E"><title>São Paulo, Brazil</title></circle>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="hero-eyebrow">{{ profile["headline_" ~ lang] }}</p>
+            <h1 class="hero-title">Emiliano M. Silva</h1>
+            <p class="hero-credentials">{{ profile["bio_short_" ~ lang] }}</p>
+            <p class="hero-bio">{{ profile["bio_full_" ~ lang] }}</p>
+
+            <div class="availability-card">
+              <span class="meta-lbl">{{ trans(key="availability", lang=lang) }}</span>
+              <p>{{ profile["availability_" ~ lang] }}</p>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#research" class="btn-gold btn-lg" data-scroll-target="research">{{ trans(key="explore_research", lang=lang) }}</a>
+              <a href="#contact" class="btn-silver btn-lg" data-scroll-target="contact">{{ trans(key="nav_contact", lang=lang) }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-block">
+          <div class="impact-header">
+            <h3>{{ trans(key="professional_metrics", lang=lang) }}</h3>
+            <p>{{ trans(key="professional_metrics_intro", lang=lang) }}</p>
+          </div>
+          <div class="impact-grid">
+            {% for item in impact.items %}
+            <article class="impact-card tilt-card">
+              <div class="impact-value">{{ item.value }}</div>
+              <div class="impact-label">{{ item["label_" ~ lang] }}</div>
+              <div class="impact-context">{{ item["context_" ~ lang] }}</div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 02 · RESEARCH                                                    -->
+      <!-- ================================================================ -->
+      <section class="page-section" id="research" data-section-num="02" data-section-title="{{ nav_research }}">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-num">02</span>
+            <h2>{{ trans(key="section_research_title", lang=lang) }}</h2>
+          </div>
+          <button type="button" class="section-top-btn" data-scroll-target="profile" title="{{ back_to_top }}" aria-label="{{ back_to_top }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="research-grid">
+          {% for axis in research.axes %}
+          <article class="research-card tilt-card">
+            <div class="research-card-top">
+              <span class="research-num">{{ axis.number }}</span>
+              <span class="research-stage">{{ axis["stage_" ~ lang] }}</span>
+            </div>
+            <h3>{{ axis["title_" ~ lang] }}</h3>
+            <p>{{ axis["desc_" ~ lang] }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 03 · PUBLICATIONS                                                -->
+      <!-- ================================================================ -->
+      <section class="page-section" id="publications" data-section-num="03" data-section-title="{{ nav_publications }}">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-num">03</span>
+            <h2>{{ trans(key="section_publications_title", lang=lang) }}</h2>
+          </div>
+          <button type="button" class="section-top-btn" data-scroll-target="profile" title="{{ back_to_top }}" aria-label="{{ back_to_top }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="publication-list">
+          {% for pub in publications.items %}
+          <article class="publication-card">
+            <div class="publication-meta">
+              <div class="publication-meta-left">
+                <span class="publication-journal">{{ pub.journal }}</span>
+                {% if pub.first_author %}
+                <span class="first-author-badge">{{ trans(key="first_author", lang=lang) }}</span>
+                {% endif %}
+              </div>
+              <span class="publication-year">{{ pub.year }}</span>
+            </div>
+            <p class="publication-citation">
+              {{ pub.authors_before }}<strong>{{ pub.authors_highlight }}</strong>{{ pub.authors_after }} ({{ pub.year }}). {{ pub.title_apa }}. <em>{{ pub.journal }}, {{ pub.volume }}</em>{% if pub.issue != "" %}({{ pub.issue }}){% endif %}, {{ pub.pages }}. <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ trans(key="doi", lang=lang) }}: {{ pub.doi }}</a>
+            </p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 04 · EXPERIENCE & GLOBAL FOOTPRINT                               -->
+      <!-- ================================================================ -->
+      <section class="page-section" id="experience" data-section-num="04" data-section-title="{{ nav_experience }}">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-num">04</span>
+            <h2>{{ trans(key="section_experience_title", lang=lang) }}</h2>
+          </div>
+          <button type="button" class="section-top-btn" data-scroll-target="profile" title="{{ back_to_top }}" aria-label="{{ back_to_top }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="experience-layout">
+          <!-- Unified Experience Timeline with Category Filter Tabs -->
+          <div class="experience-main">
+            <div class="exp-tabs" role="tablist" aria-label="{{ nav_experience }}">
+              <button type="button" class="exp-tab active" role="tab" aria-selected="true" data-exp-filter="all">{{ trans(key="tab_all", lang=lang) }}</button>
+              <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-filter="research">{{ trans(key="tab_research", lang=lang) }}</button>
+              <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-filter="professional">{{ trans(key="tab_professional", lang=lang) }}</button>
+              <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp-filter="teaching">{{ trans(key="tab_teaching", lang=lang) }}</button>
+            </div>
+
+            <div class="experience-list" id="experience-list">
+              {% for entry in experience.items %}
+              <article class="experience-card" data-category="{{ entry.category }}">
+                <div class="exp-card-top">
+                  <div class="exp-title-wrap">
+                    <span class="exp-cat-pill exp-cat-pill--{{ entry.category }}">{{ trans(key="cat_" ~ entry.category, lang=lang) }}</span>
+                    <h3 class="exp-role">{{ entry["role_" ~ lang] }}</h3>
+                  </div>
+                  <span class="exp-period">{% if lang == "pt" %}{{ entry.period_pt }}{% elif lang == "es" %}{{ entry.period_es }}{% else %}{{ entry.period }}{% endif %}</span>
+                </div>
+                <div class="exp-org">{{ entry.organization }}</div>
+                <p class="exp-details">{{ entry["details_" ~ lang] }}</p>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <script type="application/json" id="globe-data">
+        {
+          "highlightedIso": {{ locations.highlighted_iso | json_encode() | safe }},
+          "pins": [
+            {% for pin in locations.pins %}
+            {
+              "id": {{ pin.id | json_encode() | safe }},
+              "lat": {{ pin.lat }},
+              "lon": {{ pin.lon }},
+              "label": {{ pin["label_" ~ lang] | json_encode() | safe }}
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+          ]
+        }
+        </script>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 05 · EDUCATION & TECHNICAL EXPERTISE                             -->
+      <!-- ================================================================ -->
+      <section class="page-section" id="education-skills" data-section-num="05" data-section-title="{{ nav_education_skills }}">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-num">05</span>
+            <h2>{{ trans(key="section_education_skills_title", lang=lang) }}</h2>
+          </div>
+          <button type="button" class="section-top-btn" data-scroll-target="profile" title="{{ back_to_top }}" aria-label="{{ back_to_top }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="edu-skills-stack">
+          <div class="subblock">
+            <h3 class="subblock-heading">{{ trans(key="education_subheading", lang=lang) }}</h3>
+            <div class="education-grid">
+              {% for edu in education.items %}
+              <article class="edu-card">
+                <div class="exp-card-top">
+                  <h4 class="exp-role">{{ edu["degree_" ~ lang] }}</h4>
+                  <span class="exp-period">{% if lang == "pt" %}{{ edu.period_pt }}{% elif lang == "es" %}{{ edu.period_es }}{% else %}{{ edu.period }}{% endif %}</span>
+                </div>
+                <div class="exp-org">{{ edu.institution }}</div>
+                <p class="exp-details">{{ edu["details_" ~ lang] }}</p>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="subblock">
+            <h3 class="subblock-heading">{{ trans(key="honors_subheading", lang=lang) }}</h3>
+            <div class="honors-grid">
+              {% for h in education.honors %}
+              <article class="honor-card">
+                <span class="exp-period">{{ h.period }}</span>
+                <h4>{{ h["title_" ~ lang] }}</h4>
+                <p>{{ h["org_" ~ lang] }}</p>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="subblock">
+            <h3 class="subblock-heading">{{ trans(key="competencies_subheading", lang=lang) }}</h3>
+            <div class="competency-groups">
+              {% for group in skills.competencies %}
+              <article class="skill-cluster">
+                <h4 class="competency-cat">{{ group["category_" ~ lang] }}</h4>
+                <ul class="skill-tag-list">
+                  {% for tag in group["tags_" ~ lang] %}
+                  <li class="skill-tag">{{ tag }}</li>
+                  {% endfor %}
+                </ul>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="subblock">
+            <h3 class="subblock-heading">{{ trans(key="languages_subheading", lang=lang) }}</h3>
+            <div class="languages-grid">
+              {% for l in skills.languages %}
+              <div class="lang-card">
+                <strong>{{ l["name_" ~ lang] }}</strong>
+                <span>{{ l["proficiency_" ~ lang] }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 06 · CONTACT                                                     -->
+      <!-- ================================================================ -->
+      <section class="page-section" id="contact" data-section-num="06" data-section-title="{{ nav_contact }}">
+        <div class="section-head">
+          <div class="section-head-title">
+            <span class="section-num">06</span>
+            <h2>{{ trans(key="section_contact_title", lang=lang) }}</h2>
+          </div>
+          <button type="button" class="section-top-btn" data-scroll-target="profile" title="{{ back_to_top }}" aria-label="{{ back_to_top }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="contact-single">
+          <form id="gform-contact" class="contact-form" data-endpoint="{{ config.extra.google_form_url }}" data-sending="{{ trans(key='form_sending', lang=lang) }}" data-send="{{ trans(key='form_send', lang=lang) }}" data-success="{{ trans(key='form_success', lang=lang) }}" data-error="{{ trans(key='form_error', lang=lang) }}">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">{{ trans(key="form_name", lang=lang) }}</label>
+                <input type="text" id="contact-name" name="name" required placeholder="{{ trans(key='form_name', lang=lang) }}">
+              </div>
+              <div class="form-group">
+                <label for="contact-email">{{ trans(key="form_email", lang=lang) }}</label>
+                <input type="email" id="contact-email" name="email" required placeholder="{{ trans(key='form_email', lang=lang) }}">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">{{ trans(key="form_subject", lang=lang) }}</label>
+              <input type="text" id="contact-subject" name="subject" required placeholder="{{ trans(key='form_subject', lang=lang) }}">
+            </div>
+            <div class="form-group">
+              <label for="contact-message">{{ trans(key="form_message", lang=lang) }}</label>
+              <textarea id="contact-message" name="message" rows="5" required placeholder="{{ trans(key='form_message', lang=lang) }}"></textarea>
+            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+            <div class="contact-form-footer">
+              <button type="submit" id="btn-submit-gform" class="btn-gold btn-lg">{{ trans(key="form_send", lang=lang) }}</button>
+              <div class="contact-inline-links">
+                <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+                <span aria-hidden="true">·</span>
+                <a href="{{ config.extra.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>© 2026 {{ config.extra.author }}. {{ trans(key="footer_rights", lang=lang) }}</p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="/js/shell.js" defer></script>
+<script type="module" src="/js/globe.js"></script>
+{% endblock body %}

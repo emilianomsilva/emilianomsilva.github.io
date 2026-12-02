@@ -1,0 +1,49 @@
+highlighted_iso = ["076", "170", "740", "124"]
+
+[[pins]]
+id = "sao-paulo"
+lat = -23.55
+lon = -46.63
+label_en = "São Paulo, Brazil — USP / NAP.Mineração"
+label_pt = "São Paulo, Brasil — USP / NAP.Mineração"
+label_es = "São Paulo, Brasil — USP / NAP.Mineração"
+
+[[pins]]
+id = "pernambuco"
+lat = -8.05
+lon = -34.90
+label_en = "Pernambuco, Brazil — Ph.D. Research"
+label_pt = "Pernambuco, Brasil — Pesquisa de Doutorado"
+label_es = "Pernambuco, Brasil — Investigación de Doctorado"
+
+[[pins]]
+id = "mato-grosso"
+lat = -15.60
+lon = -56.10
+label_en = "Mato Grosso, Brazil — UFMT & POLITEC"
+label_pt = "Mato Grosso, Brasil — UFMT & POLITEC"
+label_es = "Mato Grosso, Brasil — UFMT & POLITEC"
+
+[[pins]]
+id = "vancouver"
+lat = 49.28
+lon = -123.12
+label_en = "Vancouver, Canada — UBC & Lorax"
+label_pt = "Vancouver, Canadá — UBC & Lorax"
+label_es = "Vancouver, Canadá — UBC & Lorax"
+
+[[pins]]
+id = "colombia"
+lat = 6.25
+lon = -75.56
+label_en = "Colombia — ASGM Field Research"
+label_pt = "Colômbia — Pesquisa de Campo em ASGM"
+label_es = "Colombia — Investigación de Campo en ASGM"
+
+[[pins]]
+id = "suriname"
+lat = 5.85
+lon = -55.20
+label_en = "Suriname — ASGM Tailings Research"
+label_pt = "Suriname — Pesquisa em Rejeitos de ASGM"
+label_es = "Surinam — Investigación en Relaves de ASGM"

@@ -1,0 +1,63 @@
+[[competencies]]
+category_en = "Mineral Processing & Metallurgy"
+category_pt = "Processamento Mineral e Metalurgia"
+category_es = "Procesamiento de Minerales y Metalurgia"
+tags_en = ["Metallurgical Accounting", "Hydrometallurgy", "Alternative Lixiviants", "Au–Ag Recovery", "Tailings Valorization"]
+tags_pt = ["Balanço Metalúrgico", "Hidrometalurgia", "Lixiviantes Alternativos", "Recuperação Au–Ag", "Valorização de Rejeitos"]
+tags_es = ["Balance Metalúrgico", "Hidrometalurgia", "Lixiviantes Alternativos", "Recuperación Au–Ag", "Valorización de Relaves"]
+
+[[competencies]]
+category_en = "Field & Analytical Geochemistry"
+category_pt = "Campo e Geoquímica Analítica"
+category_es = "Campo y Geoquímica Analítica"
+tags_en = ["Field Campaigns", "Process & Water Sampling", "Trace-Element Analysis", "Mercury-Loss Auditing", "Analytical QA/QC"]
+tags_pt = ["Campanhas de Campo", "Amostragem Ambiental", "Elementos-Traço", "Auditoria de Mercúrio", "QA/QC Analítico"]
+tags_es = ["Campañas de Campo", "Muestreo Ambiental", "Elementos Traza", "Auditoría de Mercurio", "QA/QC Analítico"]
+
+[[competencies]]
+category_en = "Scientific Computing & Quantitative"
+category_pt = "Computação Científica e Dados"
+category_es = "Computación Científica y Datos"
+tags_en = ["R", "Python", "Multivariate Statistics", "Experimental Design", "Reproducible Workflows"]
+tags_pt = ["R", "Python", "Estatística Multivariada", "Delineamento Experimental", "Fluxos Reprodutíveis"]
+tags_es = ["R", "Python", "Estadística Multivariada", "Diseño Experimental", "Flujos Reproducibles"]
+
+[[competencies]]
+category_en = "Forensic & Technical Leadership"
+category_pt = "Perícia e Liderança Técnica"
+category_es = "Pericia y Liderazgo Técnico"
+tags_en = ["Chain of Custody", "Technical & Judicial Reporting", "Project Budgeting", "Team Coordination", "Quality Assurance"]
+tags_pt = ["Cadeia de Custódia", "Laudos Técnicos", "Orçamentação de Obras", "Coordenação de Equipes", "Garantia da Qualidade"]
+tags_es = ["Cadena de Custodia", "Informes Periciales", "Presupuestos", "Coordinación de Equipos", "Aseguramiento de Calidad"]
+
+[[languages]]
+name_en = "Portuguese"
+name_pt = "Português"
+name_es = "Portugués"
+proficiency_en = "Native"
+proficiency_pt = "Nativo"
+proficiency_es = "Nativo"
+
+[[languages]]
+name_en = "English"
+name_pt = "Inglês"
+name_es = "Inglés"
+proficiency_en = "Advanced professional proficiency"
+proficiency_pt = "Proficiência profissional avançada"
+proficiency_es = "Competencia profesional avanzada"
+
+[[languages]]
+name_en = "Spanish"
+name_pt = "Espanhol"
+name_es = "Español"
+proficiency_en = "Professional working proficiency"
+proficiency_pt = "Proficiência profissional de trabalho"
+proficiency_es = "Competencia profesional de trabajo"
+
+[[languages]]
+name_en = "Italian"
+name_pt = "Italiano"
+name_es = "Italiano"
+proficiency_en = "Basic proficiency"
+proficiency_pt = "Proficiência básica"
+proficiency_es = "Competencia básica"

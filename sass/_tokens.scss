@@ -1,0 +1,60 @@
+:root {
+  /* 3-band scheme: Hero (#FFFFFF), Section A (#F3F6FA), Section B (#FFFFFF) */
+  --bg-hero: #FFFFFF;
+  --bg-section-a: #F3F6FA;
+  --bg-section-b: #FFFFFF;
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-b: #FAFBFD;
+  --bg-surface-alt: #EDF1F6;
+
+  /* Deep slate-navy sidebar */
+  --sidebar-bg: #162436;
+  --sidebar-bg-elevated: #1E3148;
+  --sidebar-border: rgba(207, 214, 226, 0.14);
+  --sidebar-text: #C5D0DF;
+  --sidebar-muted: #8B99AD;
+  --sidebar-hover: rgba(255, 255, 255, 0.07);
+  --sidebar-active-bg: rgba(172, 140, 37, 0.16);
+  --sidebar-active-text: #F0DFB0;
+
+  /* Slate-navy structural accent + #937C00 gold accent */
+  --accent: #1E3A5F;
+  --accent-bright: #2B4E7C;
+  --accent-soft: rgba(30, 58, 95, 0.08);
+  --gold: #937C00;
+  --gold-bright: #937C00;
+  --gold-ink: #846A17;
+  --gold-border: rgba(172, 140, 37, 0.30);
+  --gold-soft: rgba(172, 140, 37, 0.10);
+
+  /* Cool slate-silver borders & ice-blue badges */
+  --silver: #606E80;
+  --silver-light: #CBD3DF;
+  --silver-border: #D7DEE8;
+  --badge-bg: #EEF2F7;
+  --badge-text: #27384F;
+  --badge-border: #CFD7E3;
+
+  /* Crisp editorial inks */
+  --heading-ink: #202B3A;
+  --text-main: #1C2532;
+  --text-muted: #3A4554;
+  --text-light: #556274;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii & Restrained Crisp Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 3px 12px rgba(22, 36, 54, 0.06), 0 1px 3px rgba(22, 36, 54, 0.04);
+  --shadow-hover: 0 10px 24px rgba(22, 36, 54, 0.09), 0 2px 6px rgba(30, 58, 95, 0.07);
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 74px;
+  --topbar-height: 60px;
+}

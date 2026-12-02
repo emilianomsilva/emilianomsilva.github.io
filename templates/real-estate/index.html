@@ -1,0 +1,107 @@
+{% extends "real-estate/base.html" %}
+
+{% block head_meta %}
+<title>{{ trans(key="real_estate_intro", lang=lang) }} - Casa Bem Feita</title>
+<meta name="description" content="{{ trans(key='real_estate_about', lang=lang) }}">
+{% endblock head_meta %}
+
+{% block seo_links %}
+<link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/real-estate/') }}">
+<link rel="alternate" hreflang="en" href="{{ config.base_url }}/real-estate/">
+<link rel="alternate" hreflang="pt" href="{{ config.base_url }}/pt/real-estate/">
+<link rel="alternate" hreflang="es" href="{{ config.base_url }}/es/real-estate/">
+<link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/real-estate/">
+{% endblock seo_links %}
+
+{% block re_main %}
+{% set re_data = load_data(path="data/real_estate.toml") %}
+{% if lang == "en" %}{% set lang_prefix = "" %}{% else %}{% set lang_prefix = "/" ~ lang %}{% endif %}
+{% set re_home_url = lang_prefix ~ "/real-estate/" %}
+
+<!-- Top Hero Banner -->
+<header class="hero-header">
+  <div class="hero-content">
+    <h1 class="hero-title">{{ trans(key="real_estate_intro", lang=lang) }}</h1>
+    <h2 class="hero-subtitle">{{ trans(key="real_estate_brand_title", lang=lang) | safe }}</h2>
+  </div>
+</header>
+
+<!-- Quem somos Section -->
+<section id="quem-somos">
+  <div class="section-header-banner">
+    <div class="container">
+      <h2 class="section-title">{{ trans(key="real_estate_about_heading", lang=lang) }}</h2>
+      <a href="#" class="section-back-top-btn" title="{{ trans(key='back_to_top', lang=lang) }}" aria-label="{{ trans(key='back_to_top', lang=lang) }}">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="text-paragraph">{{ trans(key="real_estate_about", lang=lang) }}</p>
+  </div>
+</section>
+
+<!-- Nossos imóveis Section -->
+<section id="nossos-imoveis">
+  <div class="section-header-banner">
+    <div class="container">
+      <h2 class="section-title">{{ trans(key="real_estate_properties_heading", lang=lang) }}</h2>
+      <a href="#" class="section-back-top-btn" title="{{ trans(key='back_to_top', lang=lang) }}" aria-label="{{ trans(key='back_to_top', lang=lang) }}">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="container">
+    <div class="properties-grid">
+      {% for prop in re_data.properties %}
+      {% set type_key = "type_" ~ lang %}
+      {% set desc_key = "short_desc_" ~ lang %}
+      {% set prop_type = prop[type_key] | default(value=prop.type_pt) %}
+      {% set short_desc = prop[desc_key] | default(value=prop.short_desc_pt) %}
+      {% set prop_url = re_home_url ~ prop.id ~ "/" %}
+      <div class="property-card">
+        <div class="property-image-container">
+          <img src="{{ prop.photos[0].url }}" alt="{{ prop_type }} {{ prop.title }}" class="property-image">
+        </div>
+        <div class="property-details">
+          <h3 class="property-card-title"><a href="{{ prop_url }}">{{ prop_type }} {{ prop.title }}</a></h3>
+          <div class="property-status {% if prop.available %}status-available{% else %}status-unavailable{% endif %}">
+            {% if prop.available %}{{ trans(key="unit_available", lang=lang) }}{% else %}{{ trans(key="unit_unavailable", lang=lang) }}{% endif %}
+          </div>
+          <p class="property-desc">{{ short_desc }}</p>
+          <a href="{{ prop_url }}" class="btn-ver-imovel">{{ trans(key="view_property", lang=lang) }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contato Section -->
+<section id="contato">
+  <div class="section-header-banner">
+    <div class="container">
+      <h2 class="section-title">{{ trans(key="contact_heading", lang=lang) }}</h2>
+      <a href="#" class="section-back-top-btn" title="{{ trans(key='back_to_top', lang=lang) }}" aria-label="{{ trans(key='back_to_top', lang=lang) }}">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="container">
+    <ul class="contact-list">
+      <li class="contact-item">
+        {{ trans(key="contact_whatsapp_text", lang=lang) }}
+        <a href="https://wa.me/5566992624916" target="_blank" rel="noopener noreferrer" class="whatsapp-link">(66) 9.9262-4916</a>
+        - {{ trans(key="contact_owner_label", lang=lang) }}
+      </li>
+    </ul>
+
+    <div class="tenant-form-cta">
+      <p class="tenant-form-intro-text">{{ trans(key="tenant_form_intro", lang=lang) }}</p>
+      <a class="btn-tenant-form" href="https://docs.google.com/forms/d/e/1FAIpQLSe59n6b4vakG24FJEUP6Q5fKKMuCh96G4R8I-fEc40uBu_pQQ/viewform" target="_blank" rel="noopener noreferrer">
+        {{ trans(key="tenant_form_button", lang=lang) }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock re_main %}

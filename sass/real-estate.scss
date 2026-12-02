@@ -1,0 +1,892 @@
+@import "tokens";
+@import "shell";
+
+/* ========================================================================== */
+/* Real Estate Shell Variant (100% Visual Parity with Hugo Real Estate)       */
+/* ========================================================================== */
+body.site-shell--real-estate {
+  --shell-sidebar-bg: #000000;
+  --shell-sidebar-hover: rgba(255, 255, 255, 0.12);
+  --shell-sidebar-muted: #9CA3AF;
+  --shell-sidebar-border: #333333;
+  --shell-button: #1F3850;
+  --shell-button-hover: #152739;
+
+  background: #FFFFFF;
+  color: #5C5C5C;
+  display: block;
+  font-family: 'Source Sans Pro', sans-serif;
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.site-shell--real-estate section {
+  background: #FFFFFF;
+  width: 100%;
+}
+
+/* Sidebar overrides for fixed black sidebar */
+body.site-shell--real-estate .shell-sidebar {
+  background: var(--shell-sidebar-bg);
+  border-right: 1px solid var(--shell-sidebar-border);
+  bottom: 0;
+  color: #F9FAFB;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  left: 0;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  width: var(--sidebar-collapsed-width);
+  z-index: 20;
+}
+
+body.site-shell--real-estate .shell-sidebar:not(.collapsed) {
+  width: 240px;
+}
+
+body.site-shell--real-estate .shell-sidebar.collapsed .shell-menu-label {
+  display: none;
+}
+
+body.site-shell--real-estate .shell-sidebar.collapsed .shell-menu-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.site-shell--real-estate .shell-sidebar.collapsed .shell-language-switcher {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+body.site-shell--real-estate .shell-sidebar-header {
+  border-bottom: 1px solid var(--shell-sidebar-border);
+}
+
+body.site-shell--real-estate .shell-toggle-btn {
+  color: #F9FAFB;
+}
+
+body.site-shell--real-estate .shell-menu-item {
+  border-left: 3px solid transparent;
+  color: var(--shell-sidebar-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+body.site-shell--real-estate .shell-menu-item:hover {
+  background: var(--shell-sidebar-hover);
+  color: #FFFFFF;
+}
+
+body.site-shell--real-estate .shell-menu-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  border-left-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+body.site-shell--real-estate .shell-svg-icon {
+  fill: none;
+  flex-shrink: 0;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 18px;
+}
+
+body.site-shell--real-estate .shell-sidebar-footer {
+  border-top: 1px solid var(--shell-sidebar-border);
+  padding: 0.75rem 0.65rem;
+}
+
+body.site-shell--real-estate .shell-language-switcher {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+body.site-shell--real-estate .shell-language-option {
+  border: 1px solid var(--shell-sidebar-border);
+  border-radius: 4px;
+  color: var(--shell-sidebar-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.45rem;
+  text-decoration: none;
+}
+
+body.site-shell--real-estate .shell-language-option.active {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--shell-button);
+  font-weight: 700;
+}
+
+body.site-shell--real-estate .shell-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-left: var(--sidebar-collapsed-width);
+  min-height: 100vh;
+  min-width: 0;
+  transition: margin-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.site-shell--real-estate .shell-sidebar:not(.collapsed) ~ .shell-main {
+  margin-left: 240px;
+}
+
+.shell-scroll-container--real-estate {
+  flex: 1;
+  padding: 0;
+}
+
+.shell-mobile-topbar--real-estate {
+  display: none;
+}
+
+/* ========================================================================== */
+/* Real Estate Page Styles                                                    */
+/* ========================================================================== */
+.real-estate-container {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 15px;
+}
+
+.hero-header {
+  align-items: center;
+  background-color: #1F3850;
+  background-image: url('https://ssl.gstatic.com/atari/images/label-maker-header-cropped.jpg');
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  min-height: 300px;
+  padding: 50px 15px;
+  position: relative;
+  text-align: center;
+}
+
+.hero-header::before {
+  background-color: rgba(33, 33, 33, 0.5);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.hero-header::after {
+  background-color: rgba(0, 64, 125, 0.3);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 1100px;
+  position: relative;
+  width: 100%;
+  z-index: 3;
+}
+
+.hero-title {
+  color: #FFFFFF;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 34pt;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hero-title .highlight {
+  color: #FFFF00;
+}
+
+.hero-subtitle {
+  color: #FFFFFF;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20pt;
+  font-weight: 600;
+  margin: 0;
+}
+
+.hero-subtitle .highlight {
+  color: #FFFF00;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 15px;
+}
+
+.section-header-banner {
+  background: #E1DFDB;
+  padding: 14px 0;
+  width: 100%;
+}
+
+.section-header-banner .container {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+.section-title {
+  color: #00305F;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-back-top-btn {
+  align-items: center;
+  background: rgba(0, 48, 95, 0.08);
+  border: 1px solid rgba(0, 48, 95, 0.2);
+  border-radius: 50%;
+  color: #00305F;
+  cursor: pointer;
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  text-decoration: none;
+  width: 34px;
+}
+
+.section-back-top-btn:hover {
+  background: #00305F;
+  color: #FFFFFF;
+}
+
+.section-back-top-btn svg {
+  fill: none;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  width: 18px;
+}
+
+.text-paragraph {
+  color: #5C5C5C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12pt;
+  line-height: 1.75;
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+.status-unavailable,
+.status-available {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.status-unavailable {
+  color: #CC0000;
+}
+
+.status-available {
+  color: #38761E;
+}
+
+.features-list {
+  list-style: square;
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+
+.features-list li {
+  color: #5C5C5C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12pt;
+  margin-bottom: 8px;
+}
+
+.properties-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 10px;
+}
+
+.property-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.property-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.property-image-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.property-image {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.property-details {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+  text-align: center;
+}
+
+.property-card-title {
+  color: #06417C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16pt;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.property-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.property-status {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.property-desc {
+  color: #5C5C5C;
+  flex: 1;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 11pt;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.btn-ver-imovel {
+  background: #1F3850;
+  border: none;
+  border-radius: 4px;
+  color: #FFFFFF;
+  display: inline-block;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 11pt;
+  font-weight: 600;
+  padding: 10px 24px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  width: 100%;
+}
+
+.btn-ver-imovel:hover {
+  background: #152739;
+  color: #FFFFFF;
+}
+
+.gallery-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 20px;
+}
+
+.gallery-item {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item img {
+  border-radius: 4px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.gallery-caption {
+  color: #5C5C5C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 11pt;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.pricing-banner-container {
+  display: block;
+  padding-bottom: 16px;
+  padding-top: 16px;
+}
+
+.pricing-table {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 48, 95, 0.18);
+  border-collapse: separate;
+  border-radius: 8px;
+  border-spacing: 0;
+  box-shadow: 0 4px 14px rgba(0, 48, 95, 0.08);
+  color: #00305F;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+  width: 100%;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pricing-table th {
+  background: rgba(0, 48, 95, 0.06);
+  border-bottom: 1px solid rgba(0, 48, 95, 0.12);
+  font-size: 14pt;
+  font-weight: 700;
+  white-space: nowrap;
+  width: 28%;
+}
+
+.pricing-table td {
+  border-bottom: 1px solid rgba(0, 48, 95, 0.12);
+  color: #5C5C5C;
+  font-size: 14pt;
+  line-height: 1.55;
+}
+
+.pricing-table tr:last-child th,
+.pricing-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.pricing-table tr:hover th {
+  background: rgba(0, 48, 95, 0.1);
+}
+
+.terms-container {
+  padding-bottom: 10px;
+  padding-top: 20px;
+}
+
+.terms-list {
+  color: #5C5C5C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  list-style: square;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.terms-list li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.terms-list li:last-child {
+  margin-bottom: 0;
+}
+
+.map-container {
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  height: 380px;
+  margin-top: 15px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.map-container iframe {
+  border: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.contact-list {
+  list-style: square;
+  padding-left: 20px;
+}
+
+.contact-item {
+  color: #5C5C5C;
+  font-size: 14pt;
+}
+
+.whatsapp-link {
+  color: #06417C;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.whatsapp-link:hover {
+  text-decoration: underline;
+}
+
+.tenant-form-cta {
+  border-top: 1px dashed rgba(0, 48, 95, 0.2);
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+}
+
+.tenant-form-intro-text {
+  color: #5C5C5C;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12pt;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.btn-tenant-form {
+  align-items: center;
+  background: #00305F;
+  border: none;
+  border-radius: 6px;
+  color: #FFFFFF;
+  display: inline-flex;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13pt;
+  font-weight: 700;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-tenant-form:hover {
+  background: #1F3850;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.site-footer--real-estate {
+  align-items: center;
+  background: #263746;
+  color: #E1DFDB;
+  display: flex;
+  font-size: 12pt;
+  height: 72px;
+  justify-content: center;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.site-footer--real-estate p {
+  margin: 0;
+}
+
+.site-footer--real-estate a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.real-estate-lightbox {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  user-select: none;
+  z-index: 9999;
+}
+
+.real-estate-lightbox.active {
+  display: flex;
+}
+
+.real-estate-lightbox-content {
+  max-height: 80vh;
+  max-width: 92%;
+  position: relative;
+  text-align: center;
+}
+
+.real-estate-lightbox-content img {
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  max-height: 70vh;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.real-estate-lightbox-caption {
+  color: #FFFFFF;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12pt;
+  margin-top: 12px;
+  padding: 0 10px;
+  text-align: center;
+}
+
+.real-estate-lightbox-counter {
+  color: #9CA3AF;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 10pt;
+  margin-top: 5px;
+}
+
+.real-estate-lightbox-close {
+  background: transparent;
+  border: 0;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  z-index: 10000;
+}
+
+.real-estate-lightbox-nav {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  font-size: 22px;
+  height: 44px;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  z-index: 10000;
+}
+
+.real-estate-lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.real-estate-lightbox-prev {
+  left: 15px;
+}
+
+.real-estate-lightbox-next {
+  right: 15px;
+}
+
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 28pt;
+  }
+
+  .hero-subtitle {
+    font-size: 16pt;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.site-shell--real-estate .shell-sidebar {
+    display: none;
+  }
+
+  body.site-shell--real-estate .shell-main,
+  body.site-shell--real-estate .shell-sidebar:not(.collapsed) ~ .shell-main {
+    margin-left: 0;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .shell-mobile-topbar--real-estate {
+    align-items: stretch;
+    background: var(--shell-sidebar-bg);
+    border-bottom: 1px solid var(--shell-sidebar-border);
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .shell-mobile-topbar--real-estate .shell-mobile-topbar-nav {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-width: 0;
+    overflow: visible;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .shell-mobile-topbar--real-estate .shell-mobile-topbar-item {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--shell-sidebar-border);
+    border-radius: 5px;
+    color: var(--shell-sidebar-muted);
+    cursor: pointer;
+    display: inline-flex;
+    height: 44px;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.55rem;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  .shell-mobile-topbar--real-estate .shell-mobile-topbar-item:hover,
+  .shell-mobile-topbar--real-estate .shell-mobile-topbar-item:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+    color: #F9FAFB;
+    outline: none;
+  }
+
+  .shell-mobile-topbar--real-estate .shell-mobile-topbar-item.active {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: var(--shell-button);
+  }
+
+  .shell-mobile-language-dropdown {
+    position: relative;
+  }
+
+  .shell-mobile-language-button {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 44px;
+  }
+
+  .shell-mobile-language-menu {
+    background: var(--shell-sidebar-bg);
+    border: 1px solid var(--shell-sidebar-border);
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    display: none;
+    min-width: 62px;
+    padding: 0.25rem;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 1001;
+  }
+
+  .shell-mobile-language-dropdown.open .shell-mobile-language-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .shell-mobile-language-option {
+    color: var(--shell-sidebar-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.45rem 0.55rem;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .shell-mobile-language-option:hover,
+  .shell-mobile-language-option.active {
+    background: #FFFFFF;
+    border-radius: 3px;
+    color: var(--shell-button);
+  }
+
+  .shell-scroll-container--real-estate {
+    padding-top: var(--mobile-topbar-height, 58px);
+  }
+
+  .hero-header {
+    padding: 35px 15px;
+  }
+
+  .hero-title {
+    font-size: 22pt;
+  }
+
+  .hero-subtitle {
+    font-size: 14pt;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--mobile-topbar-height, 58px) + 0.5rem);
+  }
+
+  .section-title {
+    font-size: 15pt;
+  }
+
+  .properties-grid,
+  .gallery-grid {
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+
+  .real-estate-lightbox-prev {
+    left: 5px;
+  }
+
+  .real-estate-lightbox-next {
+    right: 5px;
+  }
+
+  .real-estate-lightbox-nav {
+    font-size: 18px;
+    height: 38px;
+    width: 38px;
+  }
+
+  .pricing-table th,
+  .pricing-table td {
+    font-size: 11pt;
+    padding: 13px 14px;
+  }
+
+  .pricing-table th {
+    white-space: normal;
+    width: 34%;
+  }
+
+  .map-container {
+    height: 280px;
+  }
+
+  .btn-tenant-form {
+    font-size: 11pt;
+    padding: 0.65rem 1.1rem;
+  }
+}

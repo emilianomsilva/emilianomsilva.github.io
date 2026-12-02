@@ -1,0 +1,35 @@
+[[items]]
+value = "6"
+label_en = "Peer-reviewed articles"
+label_pt = "Artigos revisados por pares"
+label_es = "Artículos revisados por pares"
+context_en = "4 as first author · 2025–2026"
+context_pt = "4 como primeiro autor · 2025–2026"
+context_es = "4 como primer autor · 2025–2026"
+
+[[items]]
+value = "4"
+label_en = "Countries of field & lab research"
+label_pt = "Países de atuação em pesquisa"
+label_es = "Países de investigación"
+context_en = "Brazil, Colombia, Suriname, Canada"
+context_pt = "Brasil, Colômbia, Suriname, Canadá"
+context_es = "Brasil, Colombia, Surinam, Canadá"
+
+[[items]]
+value = "690+"
+label_en = "Official forensic reports"
+label_pt = "Laudos periciais oficiais"
+label_es = "Informes periciales oficiales"
+context_en = "Delivered since 2018 at POLITEC"
+context_pt = "Emitidos desde 2018 na POLITEC"
+context_es = "Emitidos desde 2018 en POLITEC"
+
+[[items]]
+value = "14+"
+label_en = "Years of technical & academic practice"
+label_pt = "Anos de atuação técnica e acadêmica"
+label_es = "Años de práctica técnica y académica"
+context_en = "Research, forensics, engineering & teaching"
+context_pt = "Pesquisa, perícia, engenharia e docência"
+context_es = "Investigación, pericia, ingeniería y docencia"
