@@ -41,8 +41,15 @@ jobs:
           typst compile --input lang=es "$CV_SRC" static/cv/CV_EmilianoSilva_ES.pdf
 
       - name: Install Zola
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ZOLA_URL=$(curl -fsSL https://api.github.com/repos/getzola/zola/releases/latest | python3 -c "import sys,json; data=json.load(sys.stdin); print(next(a['browser_download_url'] for a in data['assets'] if 'x86_64-unknown-linux-gnu.tar.gz' in a['name']))")
+          ZOLA_RELEASE=$(curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/getzola/zola/releases/latest)
+          ZOLA_URL=$(printf '%s' "$ZOLA_RELEASE" | python3 -c 'import sys,json; data=json.load(sys.stdin); print(next(a["browser_download_url"] for a in data["assets"] if "x86_64-unknown-linux-gnu.tar.gz" in a["name"]))')
           curl -fsSL "$ZOLA_URL" -o /tmp/zola.tar.gz
           sudo tar -xzf /tmp/zola.tar.gz -C /usr/local/bin zola
           zola --version
