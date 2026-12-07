@@ -5,7 +5,7 @@ type_pt = "Apartamentos"
 type_en = "Apartments"
 type_es = "Apartamentos"
 icon = "🏢"
-available = false
+available = true
 
 short_desc_pt = "Apartamentos de 01 dormitório (suíte), localizados na Rua Indaiá, 643, Buritis V, Primavera do Leste-MT."
 short_desc_en = "1-bedroom apartments (suite), located at Rua Indaiá, 643, Buritis V, Primavera do Leste-MT."
