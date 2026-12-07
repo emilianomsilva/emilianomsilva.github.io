@@ -18,12 +18,14 @@
   <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}/">
   {% endblock seo_links %}
 
-  <meta property="og:title" content="{{ config.title }}">
-  <meta property="og:description" content="{{ config.description }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
   <meta property="og:type" content="{% block og_type %}profile{% endblock og_type %}">
   <meta property="og:url" content="{{ current_url | default(value=config.base_url ~ '/') }}">
   <meta property="og:site_name" content="{{ config.extra.author }}">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ config.title }}{% endblock twitter_title %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ config.description }}{% endblock twitter_description %}">
 
   {% block structured_data %}{% endblock structured_data %}
 

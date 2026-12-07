@@ -2,8 +2,13 @@
 
 {% block head_meta %}
 <title>{{ page.title }} - Casa Bem Feita</title>
-<meta name="description" content="{{ page.description | default(value=trans(key='real_estate_about', lang=lang)) }}">
+<meta name="description" content="{{ page.description | default(value=trans(key='real_estate_about', lang=lang), boolean=true) }}">
 {% endblock head_meta %}
+
+{% block og_title %}{{ page.title }} - Casa Bem Feita{% endblock og_title %}
+{% block og_description %}{{ page.description | default(value=trans(key='real_estate_about', lang=lang), boolean=true) }}{% endblock og_description %}
+{% block twitter_title %}{{ page.title }} - Casa Bem Feita{% endblock twitter_title %}
+{% block twitter_description %}{{ page.description | default(value=trans(key='real_estate_about', lang=lang), boolean=true) }}{% endblock twitter_description %}
 
 {% block seo_links %}
 {% set prop_id = page.extra.property_id %}

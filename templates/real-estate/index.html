@@ -5,6 +5,11 @@
 <meta name="description" content="{{ trans(key='real_estate_about', lang=lang) }}">
 {% endblock head_meta %}
 
+{% block og_title %}{{ trans(key="real_estate_intro", lang=lang) }} - Casa Bem Feita{% endblock og_title %}
+{% block og_description %}{{ trans(key='real_estate_about', lang=lang) }}{% endblock og_description %}
+{% block twitter_title %}{{ trans(key="real_estate_intro", lang=lang) }} - Casa Bem Feita{% endblock twitter_title %}
+{% block twitter_description %}{{ trans(key='real_estate_about', lang=lang) }}{% endblock twitter_description %}
+
 {% block seo_links %}
 <link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/real-estate/') }}">
 <link rel="alternate" hreflang="en" href="{{ config.base_url }}/real-estate/">
